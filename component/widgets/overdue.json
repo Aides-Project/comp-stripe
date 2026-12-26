@@ -1,0 +1,35 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.overdue.name",
+  "accessibility": "@l10n:tile.access",
+  "target": "stripe",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "minLength": 6,
+        "maxLength": 133,
+        "title": "@l10n:tile.account",
+        "description": "@l10n:tile.accountHint"
+      }
+    },
+    "required": ["resource"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "overdue",
+      "operation": "overdue",
+      "name": "@l10n:tile.check",
+      "input": { "resource": "$state.resource" }
+    }
+  ],
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.coverage" },
+    { "type": "text", "text": "@l10n:tile.upgrade" }
+  ]
+}
