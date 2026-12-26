@@ -1,0 +1,1592 @@
+{
+  "connections": [
+    {
+      "id": "stripe",
+      "origin": "https://api.stripe.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "account",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "payments",
+      "name": "Inspect sandbox payments",
+      "aliases": [
+        "查看沙箱收款"
+      ],
+      "description": "Review PaymentIntents created in the UTC period. Amount received is gross, before refunds or fees.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 3
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "",
+              "all",
+              "requires_payment_method",
+              "requires_confirmation",
+              "requires_action",
+              "processing",
+              "requires_capture",
+              "canceled",
+              "succeeded"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "next": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "requires_payment_method",
+                    "requires_confirmation",
+                    "requires_action",
+                    "processing",
+                    "requires_capture",
+                    "canceled",
+                    "succeeded"
+                  ]
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "received": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "currency",
+                "created",
+                "link",
+                "state",
+                "amount",
+                "received"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    },
+    {
+      "id": "charges",
+      "name": "Check payment attempts and refunds",
+      "aliases": [
+        "核对收款尝试和退款"
+      ],
+      "description": "Compare charge attempts and refunded amounts for one PaymentIntent. No refund action is available.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 134
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "next": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "succeeded",
+                    "pending",
+                    "failed"
+                  ]
+                },
+                "payment": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "captured": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "refunded": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "currency",
+                "created",
+                "link",
+                "state",
+                "payment",
+                "amount",
+                "captured",
+                "refunded"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    },
+    {
+      "id": "invoices",
+      "name": "Review open invoices",
+      "aliases": [
+        "查看未结发票"
+      ],
+      "description": "Find outstanding invoices created in the UTC period. Only invoices sent for payment with a past due date and a balance are overdue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 3
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "",
+              "all",
+              "overdue",
+              "partialOverdue",
+              "pending",
+              "automatic"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "next": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open"
+                  ]
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "paid": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "remaining": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "due": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "collection": {
+                  "type": "string",
+                  "enum": [
+                    "charge_automatically",
+                    "send_invoice"
+                  ]
+                },
+                "overdue": {
+                  "type": "boolean"
+                },
+                "partialOverdue": {
+                  "type": "boolean"
+                },
+                "tax": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "currency",
+                "created",
+                "link",
+                "state",
+                "amount",
+                "paid",
+                "remaining",
+                "collection",
+                "overdue",
+                "partialOverdue"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    },
+    {
+      "id": "allocations",
+      "name": "Reconcile invoice payments",
+      "aliases": [
+        "核对发票分摊"
+      ],
+      "description": "Compare paid allocations with the invoice amount paid. Open and canceled allocations never increase the total.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 134
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "next": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          },
+          "invoicePaid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "remaining": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "allocated": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "matched": {
+            "type": "boolean"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "paid",
+                    "canceled"
+                  ]
+                },
+                "invoice": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "payment_intent",
+                    "charge",
+                    "payment_record"
+                  ]
+                },
+                "payment": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "paid": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "currency",
+                "created",
+                "link",
+                "state",
+                "invoice",
+                "kind",
+                "payment"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    },
+    {
+      "id": "subscriptions",
+      "name": "Review subscriptions",
+      "aliases": [
+        "查看订阅"
+      ],
+      "description": "Check subscriptions created in the UTC period, including canceled and paused subscriptions.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 3
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "",
+              "all",
+              "incomplete",
+              "incomplete_expired",
+              "trialing",
+              "active",
+              "past_due",
+              "canceled",
+              "unpaid",
+              "paused"
+            ]
+          },
+          "page": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "next": {
+            "type": "string",
+            "enum": [
+              "",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "10",
+              "11",
+              "12",
+              "13",
+              "14",
+              "15",
+              "16",
+              "17",
+              "18",
+              "19",
+              "20",
+              "21",
+              "22",
+              "23",
+              "24",
+              "25",
+              "26",
+              "27",
+              "28",
+              "29",
+              "30",
+              "31",
+              "32",
+              "33",
+              "34",
+              "35",
+              "36",
+              "37",
+              "38",
+              "39",
+              "40"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 134
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "created": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "incomplete",
+                    "incomplete_expired",
+                    "trialing",
+                    "active",
+                    "past_due",
+                    "canceled",
+                    "unpaid",
+                    "paused"
+                  ]
+                },
+                "collection": {
+                  "type": "string",
+                  "enum": [
+                    "charge_automatically",
+                    "send_invoice"
+                  ]
+                },
+                "cancelAtPeriodEnd": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "currency",
+                "created",
+                "link",
+                "state",
+                "collection",
+                "cancelAtPeriodEnd"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    },
+    {
+      "id": "overdue",
+      "name": "Overdue invoices by currency",
+      "aliases": [
+        "按币种汇总逾期发票"
+      ],
+      "description": "Count overdue invoices created in the UTC period and show balances in minor units for each currency.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 133,
+            "format": "resource"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 3
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "stripe"
+            ]
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "minor"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "unavailable",
+              "rateLimited",
+              "forbidden"
+            ]
+          },
+          "fetched": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 5
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "properties": {
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "remaining": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "partialCount": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "currency",
+                "count",
+                "remaining",
+                "partialCount"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "environment",
+          "unit",
+          "status",
+          "fetched",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "stripe",
+      "resources": [
+        "account"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "stripe"
+        }
+      }
+    }
+  ]
+}
