@@ -1,11 +1,113 @@
-import { test } from 'node:test'
+import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import manifest from '../component/component.json' with {type:'json'}
+import manifest from '../component/component.json' with {type: 'json'}
+import connector from '../component/connector/stripe.json' with {type: 'json'}
+import cases from './fixtures/contracts.json' with {type: 'json'}
 
-test('Starter keeps supplied facts and asks for missing input', () => {
+const keys = obj => Object.keys(obj).sort()
+const list = ['resource', 'from', 'to', 'currency', 'state', 'page']
+const detail = ['resource', 'id', 'page']
+const allowed = {payments: list, charges: detail, invoices: list, allocations: detail,
+  subscriptions: list, overdue: ['resource', 'from', 'to', 'currency']}
+const fixture = (operation, status = 'ok', caller = 'view') =>
+  cases.find(r => r.operation === operation && r.expect === 'accept' &&
+    r.caller === caller && r.output?.status === status).output
+
+test('one official host route, selected account and no storage', () => {
   assert.equal(manifest.id, 'stripe')
-  const skill=readFileSync(new URL('../component/skills/example/SKILL.md',import.meta.url),'utf8')
-  assert.match(skill, /names and numbers intact/)
-  assert.match(skill, /missing, ask/)
+  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.deepEqual(manifest.connectors.map(c => [c.id, c.entry]), [['stripe', 'connector/stripe.json']])
+  assert.deepEqual(keys(connector), ['connections', 'operations', 'resources'])
+  assert.deepEqual(connector.connections, [{id: 'stripe', origin: 'https://api.stripe.com'}])
+  assert.deepEqual(connector.resources, [{id: 'account', type: 'resource'}])
+  assert.deepEqual(connector.operations.map(op => op.id).sort(), keys(allowed))
+})
+
+for (const op of connector.operations) {
+  const rows = cases.filter(row => row.operation === op.id)
+  test(op.id + ' is display-only with bounded inputs and callers', () => {
+    assert.equal(op.connection, 'stripe')
+    assert.deepEqual(op.resources, ['account'])
+    assert.deepEqual(op.execution, {adapter: 'host', version: 1, capability: 'service',
+      action: 'read', profile: {id: 'stripe'}})
+    assert.deepEqual(op.effects, ['read', 'outbound'])
+    assert.deepEqual(op.availability, op.id === 'overdue' ? ['view', 'widget'] : ['view'])
+    assert.deepEqual(keys(op.input.properties), [...allowed[op.id]].sort())
+    assert.equal(op.input.properties.resource.format, 'resource')
+    assert.deepEqual(op.input.required, allowed[op.id] === detail ? ['resource', 'id'] : ['resource'])
+    const denied = rows.filter(r => r.expect === 'deny')
+    for (const caller of ['agent', 'script', 'automation', ...(op.id === 'overdue' ? [] : ['widget'])]) {
+      assert.ok(denied.some(r => r.caller === caller))
+    }
+    for (const key of ['url', 'method', 'livemode']) assert.ok(denied.some(r => key in r.input))
+  })
+
+  test(op.id + ' rejects live or private results and preserves failure states', () => {
+    const header = op.output.properties
+    const item = header.items.items
+    for (const shape of [op.input, op.output, item]) assert.equal(shape.additionalProperties, false)
+    assert.deepEqual(header.source.enum, ['stripe'])
+    assert.deepEqual(header.environment.enum, ['sandbox'])
+    assert.deepEqual(header.unit.enum, ['minor'])
+    for (const field of ['source', 'environment', 'unit', 'fetched', 'status', 'items']) {
+      assert.ok(op.output.required.includes(field))
+    }
+    for (const field of ['customer', 'email', 'address', 'payment_method', 'metadata', 'description', 'secret']) {
+      assert.ok(!(field in header || field in item.properties))
+    }
+    assert.ok(rows.some(r => r.expect === 'deny' && r.output?.environment === 'live'))
+    for (const shape of [header, item.properties]) {
+      for (const field of ['amount', 'paid', 'remaining', 'received', 'refunded', 'captured', 'allocated', 'invoicePaid', 'tax']) {
+        if (!shape[field]) continue
+        assert.equal(shape[field].type, 'integer')
+        assert.equal(shape[field].maximum, Number.MAX_SAFE_INTEGER)
+      }
+    }
+    for (const caller of op.availability) {
+      for (const status of ['ok', 'empty', 'offline', 'unavailable', 'rateLimited', 'forbidden', 'partial']) {
+        const result = fixture(op.id, status, caller)
+        if (status === 'rateLimited') assert.ok(result.retryAfter >= 5)
+        if (status !== 'ok' && status !== 'partial') assert.deepEqual(result.items, [])
+      }
+    }
+  })
+}
+
+test('JPY invoice credits two paid allocations only and keeps charges separate', () => {
+  const {items: [invoice, automatic]} = fixture('invoices')
+  const split = fixture('allocations')
+  assert.equal(invoice.currency, 'JPY')
+  assert.equal(invoice.tax, 100)
+  assert.equal(invoice.partialOverdue, true)
+  assert.equal(automatic.collection, 'charge_automatically')
+  assert.equal(automatic.overdue, false)
+  assert.ok(split.items.every(row => row.invoice === invoice.id && row.currency === invoice.currency))
+  const paid = split.items.filter(row => row.state === 'paid')
+  assert.equal(paid.length, 2)
+  assert.equal(paid.reduce((total, row) => total + row.paid, 0), split.allocated)
+  assert.equal(split.allocated, invoice.paid)
+  assert.equal(split.matched, true)
+  assert.equal(invoice.remaining, 2000)
+  for (const status of ['partial', 'forbidden']) {
+    const result = fixture('allocations', status)
+    assert.ok(!('allocated' in result || 'matched' in result))
+  }
+  const {items: [payment]} = fixture('payments')
+  const {items: [success, failure]} = fixture('charges')
+  assert.equal(failure.payment, payment.id)
+  assert.equal(failure.captured, 0)
+  assert.equal(success.payment, payment.id)
+  assert.equal(success.captured, payment.received)
+  assert.equal(success.refunded, 250)
+})
+
+test('the widget receives only distinct currency aggregates without identifiers', () => {
+  const fields = ['count', 'currency', 'partialCount', 'remaining']
+  const op = connector.operations.find(o => o.id === 'overdue')
+  assert.deepEqual(keys(op.output.properties.items.items.properties), fields)
+  const {items} = fixture('overdue', 'ok', 'widget')
+  assert.deepEqual(items.map(r => r.currency), ['JPY', 'USD'])
+  for (const row of items) assert.deepEqual(keys(row), fields)
+  assert.equal(items[0].remaining, fixture('invoices').items[0].remaining)
+  assert.equal(items[0].partialCount, 1)
 })

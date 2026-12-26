@@ -1,16 +1,28 @@
 {
   "schemaVersion": 1,
   "id": "stripe",
-  "name": "stripe",
+  "name": "Stripe",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Reconcile Stripe payments, invoices and subscriptions.",
+  "minAidesVersion": "0.8.3",
+  "description": "Reconcile sandbox payments and open invoices, review subscriptions and check overdue balances by currency in Stripe.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "sandbox",
+    "PaymentIntent",
+    "invoice",
+    "subscription",
+    "overdue",
+    "沙箱",
+    "收款",
+    "发票",
+    "订阅",
+    "逾期"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "stripe",
+      "name": "Stripe sandbox",
+      "entry": "connector/stripe.json"
     }
   ]
 }

@@ -1,0 +1,3746 @@
+[
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "livemode": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "method": "POST"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "41"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "state": "refund"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "2",
+      "from": "2025-01-01",
+      "to": "2025-01-15",
+      "currency": "JPY"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 1000,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 0.01,
+          "received": 1000
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 9007199254740992,
+          "received": 1000
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 0.01
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "payments",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "pi_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "amount": 1000,
+          "received": 9007199254740992
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        },
+        {
+          "id": "ch_B",
+          "state": "failed",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0,
+          "refunded": 0
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A",
+      "page": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        },
+        {
+          "id": "ch_B",
+          "state": "failed",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0,
+          "refunded": 0
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        },
+        {
+          "id": "ch_B",
+          "state": "failed",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0,
+          "refunded": 0
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        },
+        {
+          "id": "ch_B",
+          "state": "failed",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0,
+          "refunded": 0
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        },
+        {
+          "id": "ch_B",
+          "state": "failed",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0,
+          "refunded": 0
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 250,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 0.01,
+          "captured": 1000,
+          "refunded": 250
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 9007199254740992,
+          "captured": 1000,
+          "refunded": 250
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 0.01,
+          "refunded": 250
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 9007199254740992,
+          "refunded": 250
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 0.01
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "charges",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "pi_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "ch_A",
+          "state": "succeeded",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/payments/pi_A",
+          "payment": "pi_A",
+          "amount": 1000,
+          "captured": 1000,
+          "refunded": 9007199254740992
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_B",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "USD",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_B",
+          "amount": 3000,
+          "paid": 0,
+          "remaining": 3000,
+          "collection": "charge_automatically",
+          "overdue": false,
+          "partialOverdue": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "2",
+      "from": "2025-01-01",
+      "to": "2025-01-15",
+      "currency": "JPY",
+      "state": "partialOverdue"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_B",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "USD",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_B",
+          "amount": 3000,
+          "paid": 0,
+          "remaining": 3000,
+          "collection": "charge_automatically",
+          "overdue": false,
+          "partialOverdue": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_B",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "USD",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_B",
+          "amount": 3000,
+          "paid": 0,
+          "remaining": 3000,
+          "collection": "charge_automatically",
+          "overdue": false,
+          "partialOverdue": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_B",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "USD",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_B",
+          "amount": 3000,
+          "paid": 0,
+          "remaining": 3000,
+          "collection": "charge_automatically",
+          "overdue": false,
+          "partialOverdue": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_B",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "USD",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_B",
+          "amount": 3000,
+          "paid": 0,
+          "remaining": 3000,
+          "collection": "charge_automatically",
+          "overdue": false,
+          "partialOverdue": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 0.01,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 9007199254740992,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 0.01,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 9007199254740992,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 0.01,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 9007199254740992,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 0.01
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_A",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 9007199254740992
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A",
+      "page": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "partial",
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        }
+      ],
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 1000
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 1000
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 1000,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 0.01
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1000,
+      "remaining": 2000,
+      "allocated": 1000,
+      "matched": true,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 9007199254740992
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "page": "2",
+      "from": "2025-01-01",
+      "to": "2025-01-15",
+      "currency": "JPY"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "subscriptions",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "sub_A",
+          "state": "active",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/subscriptions/sub_A",
+          "collection": "charge_automatically",
+          "cancelAtPeriodEnd": false,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        },
+        {
+          "currency": "USD",
+          "count": 2,
+          "remaining": 7500,
+          "partialCount": 0
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "from": "2025-01-01",
+      "to": "2025-01-15",
+      "currency": "JPY"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "offline",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "forbidden",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "partial",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 7
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "agent",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        },
+        {
+          "currency": "USD",
+          "count": 2,
+          "remaining": 7500,
+          "partialCount": 0
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "automation",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        },
+        {
+          "currency": "USD",
+          "count": 2,
+          "remaining": 7500,
+          "partialCount": 0
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "script",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        },
+        {
+          "currency": "USD",
+          "count": 2,
+          "remaining": 7500,
+          "partialCount": 0
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        },
+        {
+          "currency": "USD",
+          "count": 2,
+          "remaining": 7500,
+          "partialCount": 0
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "live",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000
+        }
+      ],
+      "customer": "hidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "email": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "id": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "payment": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "invoice": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "resource": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "widget",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 2000,
+          "link": "hidden"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 0.01
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "overdue",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "currency": "JPY",
+          "count": 1,
+          "partialCount": 1,
+          "remaining": 9007199254740992
+        }
+      ]
+    },
+    "expect": "deny"
+  }
+]
