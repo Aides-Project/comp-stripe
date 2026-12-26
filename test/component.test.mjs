@@ -60,7 +60,18 @@ for (const op of connector.operations) {
       for (const field of ['amount', 'paid', 'remaining', 'received', 'refunded', 'captured', 'allocated', 'invoicePaid', 'tax']) {
         if (!shape[field]) continue
         assert.equal(shape[field].type, 'integer')
-        assert.equal(shape[field].maximum, Number.MAX_SAFE_INTEGER)
+        if (field === 'tax') {
+          // Signed credits use v1's safe integer domain, without a nonnegative bound.
+          assert.deepEqual(shape.tax, {type: 'integer'})
+          const taxes = rows.filter(r => r.output?.items?.[0]?.tax < 0)
+          assert.equal(taxes.length, 3)
+          for (const r of taxes) {
+            assert.equal(r.expect === 'accept', Number.isSafeInteger(r.output.items[0].tax))
+          }
+        } else {
+          assert.equal(shape[field].minimum, 0)
+          assert.equal(shape[field].maximum, Number.MAX_SAFE_INTEGER)
+        }
       }
     }
     for (const caller of op.availability) {
