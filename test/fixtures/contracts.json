@@ -2227,7 +2227,12 @@
       "unit": "minor",
       "fetched": "2025-01-15T12:00:00Z",
       "status": "empty",
-      "items": []
+      "items": [],
+      "currency": "JPY",
+      "invoicePaid": 0,
+      "remaining": 3000,
+      "allocated": 0,
+      "matched": true
     },
     "expect": "accept"
   },
@@ -3847,5 +3852,237 @@
       "to": "2025-01-15"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "stripe",
+    "operation": "allocations",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "id": "in_A"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "currency": "JPY",
+      "invoicePaid": 1100,
+      "remaining": 1900,
+      "allocated": 1000,
+      "matched": false,
+      "items": [
+        {
+          "id": "inpay_A",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_A",
+          "paid": 600
+        },
+        {
+          "id": "inpay_B",
+          "state": "paid",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_B",
+          "paid": 400
+        },
+        {
+          "id": "inpay_C",
+          "state": "open",
+          "created": "2025-01-15T12:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_A",
+          "invoice": "in_A",
+          "kind": "payment_intent",
+          "payment": "pi_C"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "stripe",
+    "operation": "invoices",
+    "caller": "view",
+    "input": {
+      "resource": "acct_Test42",
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "currency": "JPY",
+      "state": "partialOverdue",
+      "page": "1"
+    },
+    "output": {
+      "source": "stripe",
+      "status": "ok",
+      "environment": "sandbox",
+      "unit": "minor",
+      "fetched": "2025-01-15T12:00:00Z",
+      "items": [
+        {
+          "id": "in_Example0",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example0",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example1",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example1",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example2",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example2",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example3",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example3",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example4",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example4",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example5",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example5",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example6",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example6",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example7",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example7",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example8",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example8",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        },
+        {
+          "id": "in_Example9",
+          "state": "open",
+          "created": "2025-01-01T00:00:00Z",
+          "currency": "JPY",
+          "link": "https://dashboard.stripe.com/acct_Test42/test/invoices/in_Example9",
+          "amount": 3000,
+          "paid": 1000,
+          "remaining": 2000,
+          "due": "2025-01-14T12:00:00Z",
+          "collection": "send_invoice",
+          "overdue": true,
+          "partialOverdue": true,
+          "tax": 100
+        }
+      ],
+      "from": "2024-12-17",
+      "to": "2025-01-15",
+      "next": "2"
+    },
+    "expect": "accept"
   }
 ]

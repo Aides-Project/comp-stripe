@@ -122,3 +122,33 @@ test('the widget receives only distinct currency aggregates without identifiers'
   assert.equal(items[0].remaining, fixture('invoices').items[0].remaining)
   assert.equal(items[0].partialCount, 1)
 })
+
+test('complete invoice scans distinguish an empty match from a discrepancy and missing data', () => {
+  const complete = cases.filter(r => r.operation === 'allocations' && r.expect === 'accept' &&
+    ['ok', 'empty'].includes(r.output?.status))
+  assert.ok(complete.some(({output}) => output.matched === false))
+  assert.ok(complete.some(({output}) => output.matched && !output.items.length))
+  for (const {output} of complete) {
+    const applied = output.items.filter(r => r.state === 'paid').reduce((sum, row) => sum + row.paid, 0)
+    assert.equal(output.allocated, applied)
+    assert.equal(output.matched, output.invoicePaid === applied)
+  }
+})
+
+test('the guided filter can continue a full page without changing currency or UTC dates', () => {
+  const {input, output} = cases.find(r => r.operation === 'invoices' && r.expect === 'accept' &&
+    r.output?.next && r.input.state === 'partialOverdue')
+  assert.equal(output.items.length, 10)
+  assert.equal(new Set(output.items.map(row => row.id)).size, 10)
+  assert.equal(output.next, String(Number(input.page) + 1))
+  assert.equal(output.from, input.from)
+  assert.equal(output.to, input.to)
+  for (const row of output.items) {
+    assert.equal(row.currency, input.currency)
+    assert.ok(row.partialOverdue && row.paid > 0 && row.remaining > 0)
+    assert.equal(row.collection, 'send_invoice')
+    assert.ok(row.due < output.fetched)
+    const day = row.created.slice(0, 10)
+    assert.ok(day >= input.from && day <= input.to)
+  }
+})
