@@ -27,7 +27,11 @@
     "invoiceState": "overdue",
     "paymentState": "all",
     "subscriptionState": "all",
-    "page": "1"
+    "page": "1",
+    "invoice": "",
+    "payment": "",
+    "allocationPage": "1",
+    "chargePage": "1"
   },
   "actions": [
     {
@@ -55,6 +59,16 @@
       }
     },
     {
+      "id": "allocations",
+      "operation": "allocations",
+      "name": "@l10n:page.action.allocations",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.invoice",
+        "page": "$state.allocationPage"
+      }
+    },
+    {
       "id": "payments",
       "operation": "payments",
       "name": "@l10n:page.action.payments",
@@ -65,6 +79,16 @@
         "currency": "$state.currency",
         "state": "$state.paymentState",
         "page": "$state.page"
+      }
+    },
+    {
+      "id": "charges",
+      "operation": "charges",
+      "name": "@l10n:page.action.charges",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.payment",
+        "page": "$state.chargePage"
       }
     },
     {
@@ -283,6 +307,83 @@
     },
     {
       "type": "form",
+      "title": "@l10n:page.group.allocations",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.allocationHint"
+        },
+        {
+          "type": "input",
+          "id": "invoice",
+          "title": "@l10n:page.field.invoice",
+          "action": "allocations",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "allocationPage",
+          "title": "@l10n:page.field.allocationPage"
+        },
+        {
+          "type": "button",
+          "action": "allocations",
+          "title": "@l10n:page.action.allocations"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "allocations",
+      "title": "@l10n:page.group.allocations",
+      "itemsKey": "items",
+      "fields": [
+        "invoice",
+        "id",
+        "state",
+        "currency",
+        "paid",
+        "kind",
+        "payment",
+        "created",
+        "link"
+      ],
+      "columns": {
+        "invoice": {
+          "label": "@l10n:page.col.invoice"
+        },
+        "id": {
+          "label": "@l10n:page.id.allocations"
+        },
+        "state": {
+          "label": "@l10n:page.col.state"
+        },
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "paid": {
+          "label": "@l10n:page.col.applied",
+          "format": "decimal",
+          "scale": 0
+        },
+        "kind": {
+          "label": "@l10n:page.col.kind"
+        },
+        "payment": {
+          "label": "@l10n:page.col.payment"
+        },
+        "created": {
+          "label": "@l10n:page.col.created",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
       "title": "@l10n:page.group.payments",
       "children": [
         {
@@ -353,6 +454,87 @@
         },
         "received": {
           "label": "@l10n:page.col.received",
+          "format": "decimal",
+          "scale": 0
+        },
+        "created": {
+          "label": "@l10n:page.col.created",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.charges",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.chargeHint"
+        },
+        {
+          "type": "input",
+          "id": "payment",
+          "title": "@l10n:page.field.payment",
+          "action": "charges",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "chargePage",
+          "title": "@l10n:page.field.chargePage"
+        },
+        {
+          "type": "button",
+          "action": "charges",
+          "title": "@l10n:page.action.charges"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "charges",
+      "title": "@l10n:page.group.charges",
+      "itemsKey": "items",
+      "fields": [
+        "payment",
+        "id",
+        "state",
+        "currency",
+        "amount",
+        "captured",
+        "refunded",
+        "created",
+        "link"
+      ],
+      "columns": {
+        "payment": {
+          "label": "@l10n:page.col.payment"
+        },
+        "id": {
+          "label": "@l10n:page.id.charges"
+        },
+        "state": {
+          "label": "@l10n:page.col.state"
+        },
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "amount": {
+          "label": "@l10n:page.col.amount",
+          "format": "decimal",
+          "scale": 0
+        },
+        "captured": {
+          "label": "@l10n:page.col.captured",
+          "format": "decimal",
+          "scale": 0
+        },
+        "refunded": {
+          "label": "@l10n:page.col.refunded",
           "format": "decimal",
           "scale": 0
         },

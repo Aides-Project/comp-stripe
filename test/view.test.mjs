@@ -113,3 +113,56 @@ test('display preserves integer units, UTC dates and signed or missing taxes', (
   delete missing.items[0].tax
   assert.ok(!('tax' in project('invoices', missing)[0]))
 })
+
+test('independent detail reads use explicit object IDs and separate pages', () => {
+  assert.deepEqual(page.actions.map(a => a.id).sort(), connector.operations.map(op => op.id).sort())
+  const draft = {invoice:'in_A', payment:'pi_A', page:'7', chargePage:'4', allocationPage:'2',
+    currency:'USD', from:'2025-01-01', to:'2025-01-30', invoiceState:'automatic'}
+  for (const [id, object, paging] of [['allocations','invoice','allocationPage'], ['charges','payment','chargePage']]) {
+    assert.equal(page.state[object], '')
+    assert.equal(field(object).required, true)
+    assert.equal(field(object).action, id)
+    assert.equal(field(paging).type, 'input')
+    assert.equal(params(id).page, '1')
+    assert.deepEqual(params(id, draft), {resource:'acct_Test42', id:draft[object], page:draft[paging]})
+    assert.equal(params(id, {...draft, [object]:'', [paging]:'1'}).id, '')
+  }
+})
+
+test('two paid allocations reconcile a JPY invoice without treating unknowns as zero', () => {
+  const [invoice] = project('invoices')
+  const detail = project('allocations')
+  assert.ok(detail.every(x => x.invoice === invoice.id && x.currency === 'JPY'))
+  const applied = detail.filter(x => x.state === 'paid').map(x => x.paid)
+  assert.deepEqual(applied, [600,400])
+  assert.equal(applied.reduce((a,b) => a+b), invoice.paid)
+  assert.equal(invoice.remaining, 2000)
+  assert.ok(detail.filter(x => x.state !== 'paid').every(x => !('paid' in x)))
+  for (const status of ['partial','forbidden']) {
+    const response = output('allocations',status)
+    assert.ok(!('allocated' in response || 'matched' in response))
+  }
+})
+
+test('failed retries and refunds stay distinct from gross receipts and settlement', () => {
+  const [payment] = project('payments')
+  const [success, failure] = project('charges')
+  assert.equal(failure.payment, payment.id)
+  assert.equal(failure.state, 'failed')
+  assert.equal(failure.captured, 0)
+  assert.equal(success.state, 'succeeded')
+  assert.equal(success.captured, payment.received)
+  assert.equal(success.refunded, 250)
+  for (const {id} of page.actions) assert.ok(!result(id).fields.some(k => /net|revenue|payout|settlement/i.test(k)))
+})
+
+test('originals are projected only for reviewed rows with their sandbox parent', () => {
+  const target = {payments:['payments','id'], charges:['payments','payment'], invoices:['invoices','id'],
+    allocations:['invoices','invoice'], subscriptions:['subscriptions','id']}
+  for (const [id,[route,key]] of Object.entries(target)) {
+    for (const row of project(id)) {
+      assert.equal(row.link, 'https://dashboard.stripe.com/acct_Test42/test/' + route + '/' + row[key])
+    }
+  }
+  assert.deepEqual(result('overdue').fields, ['currency','count','remaining','partialCount'])
+})
