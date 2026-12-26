@@ -24,5 +24,40 @@
       "name": "Stripe sandbox",
       "entry": "connector/stripe.json"
     }
+  ],
+  "views": [
+    {
+      "id": "stripe",
+      "name": "Stripe sandbox reconciliation",
+      "entry": "views/stripe.json",
+      "requires": [
+        "connector:stripe"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "stripe",
+      "name": "Find partially paid overdue invoices",
+      "entry": "skills/stripe/SKILL.md",
+      "aliases": [
+        "Stripe invoice guide",
+        "Stripe 发票核对指南"
+      ],
+      "examples": [
+        "Find invoices that are partially paid and still overdue.",
+        "找出已部分付款但仍逾期的发票。"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "overdue",
+      "name": "Stripe overdue invoices",
+      "entry": "widgets/overdue.json",
+      "requires": [
+        "connector:stripe"
+      ]
+    }
   ]
 }
