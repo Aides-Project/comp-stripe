@@ -110,16 +110,26 @@ try {
     assert.equal(await change('connect', { ...account, secret: prefix + randomUUID() }, true), 400)
   }
   for (const fields of [{ scopes: ['payments.write'] }, { scopes: ['allocations.read'] },
-    { subject: 'unbound' }, { origin: 'https://example.invalid' }]) {
+    { scopes: ['allocations.read', 'payments.read'] }, { subject: 'unbound' }, { origin: 'https://example.invalid' }]) {
     await change('connect', { ...account, secret: synth(), ...fields }, true)
   }
   const { connection } = await change('connect', { ...account, secret: synth() })
   assert(connection)
+  // A display name is not an account key, even in the same installation.
+  const other = await change('connect', { ...account, subject: 'acct_Second', secret: synth(), scopes: ['payments.read'] })
+  assert.notEqual(other.connection, connection)
+  const accounts = await catalog()
+  const visible = id => accounts.connections.find(item => item.id === id)
+  assert.equal(visible(connection).name, account.name)
+  assert.equal(visible(other.connection).name, account.name)
+  assert.deepEqual(visible(connection).serviceOperations, ['invoices', 'overdue'])
+  assert.deepEqual(visible(other.connection).serviceOperations, ['payments'])
+  assert.ok(!JSON.stringify(accounts).includes('rk_test_'))
   const base = { area, installation, enabled: true }
   const invoice = { ...base, entry, kind: 'connector', resources: [subject], connection,
     operations: ['invoices', 'overdue'], dataPurposes: ['display'] }
   for (const bad of [{ operations: ['allocations'] }, { operations: ['refund'] }, { operations: ['payments'] },
-    { resources: [] }, { connection: randomUUID().toUpperCase() }]) {
+    { connection: other.connection, resources: ['acct_Second'] }, { resources: [] }, { connection: randomUUID().toUpperCase() }]) {
     await change('bind', { binding: { ...invoice, ...bad } }, true)
   }
   assert.equal((await catalog()).bindings.length, 0)
@@ -129,6 +139,10 @@ try {
   assert.deepEqual([...bound.operations].sort(), invoice.operations)
   await change('remove', { binding: bound.id })
   await change('disconnect', { workspaceID, connection })
+  const unaffected = (await catalog()).connections.find(item => item.id === other.connection)
+  assert.deepEqual(unaffected.serviceOperations, ['payments'])
+  await change('disconnect', { workspaceID, connection: other.connection })
+  console.log('Same-name accounts retained separate permissions before and after disconnect.')
 
   // No invocation while a synthetic account is connected. Tests never contact Stripe.
   const connected = await change('connect', { ...account, secret: synth(), scopes })
@@ -159,7 +173,17 @@ try {
       token = principal.token
       const { page } = await api('page', scope)
       assert.deepEqual(page, read(surface.entry))
-      const [active] = (await catalog()).installations
+      const live = await catalog()
+      const [active] = live.installations
+      const linked = live.connections.find(c => c.id === connected.connection)
+      assert(live.accountAccess[linked.id])
+      assert.deepEqual(linked.serviceOperations, ops)
+      assert.equal(linked.method, 'token')
+      assert.equal(linked.origin, source.connections[0].origin)
+      assert.equal(linked.installation, installation)
+      assert.equal(linked.declaration, entry)
+      assert.equal(row.connectorVersion, connector.version)
+      assert.deepEqual(connector.resources, [subject])
       const refs = [...JSON.stringify(page).matchAll(/@l10n:([a-zA-Z0-9_.-]+)/g)]
       for (const [lang, copy] of Object.entries(locales)) {
         for (const [,key] of refs) assert.equal(active.locales[lang][key], copy[key], lang + ' ' + key)
@@ -169,7 +193,7 @@ try {
       readOnly: kind === 'widget', timeZone: 'UTC', locale: 'zh-Hans' })
   }
   console.log('Both clients loaded the verified View, Widget and localized labels. Missing resources refused.')
-  console.log('Both paired clients saw five read scopes. Seven invalid registrations and five invalid bindings denied.')
+  console.log('Both paired clients saw five read scopes. Eight invalid registrations and six invalid bindings denied.')
   await change('disconnect', { workspaceID, connection: connected.connection })
   for (const principal of [peer, host]) {
     token = principal.token
