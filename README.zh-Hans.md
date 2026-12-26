@@ -47,7 +47,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流锁定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)中 cli/index.mts 的绝对路径，再用支持 serviceGroups 协商的受审工具复验。替代版本公开并获批前保留现有工作流引用。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ~~~sh
 node --test test/*.test.mjs
@@ -61,7 +61,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/stripe-1.0.0.zip dist/stripe-1.0.0.zip.sha256
 ~~~
 
-切换到兼容候选工具，将 AIDES_DEBUG_SERVER 设为调试版 AidesServer 绝对路径，执行隔离安装测试。测试使用两个临时客户端身份、合成凭据和新的本地回环工作区，不向 Stripe 发出请求。
+将 AIDES_DEBUG_SERVER 设为调试版 AidesServer 绝对路径，执行隔离安装测试。测试使用两个临时客户端身份、合成凭据和新的本地回环工作区，不向 Stripe 发出请求。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/stripe-1.0.0.zip
