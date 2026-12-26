@@ -166,3 +166,39 @@ test('originals are projected only for reviewed rows with their sandbox parent',
   }
   assert.deepEqual(result('overdue').fields, ['currency','count','remaining','partialCount'])
 })
+
+test('the sandbox selector uses the same resource bounds as each approved read', () => {
+  const {title, description, ...shape} = page.configuration.properties.resource
+  for (const op of connector.operations) assert.deepEqual(shape, op.input.properties.resource)
+})
+
+test('English and Simplified Chinese cover all controls, recovery text and original columns', async () => {
+  const {readFileSync} = await import('node:fs')
+  const read = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  const manifest = read('component.json')
+  const entry = manifest.views.find(x => x.id === 'stripe')
+  assert.deepEqual(entry.requires, ['connector:stripe'])
+  assert.deepEqual(read(entry.entry), page)
+  const english = read('locales/en.json')
+  const chinese = read('locales/zh-Hans.json')
+  assert.equal(english['view.stripe.name'], entry.name)
+  for (const [, key] of JSON.stringify(page).matchAll(/@l10n:([a-zA-Z0-9_.-]+)/g)) {
+    assert.match(english[key], /[A-Za-z]/, key)
+    assert.match(chinese[key], /\p{Script=Han}/u, key)
+  }
+  for (const node of controls) {
+    for (const key of ['title','text','accessibility']) {
+      if (node[key]) assert.match(node[key], /^@l10n:/)
+    }
+    for (const label of node.optionLabels ?? []) assert.match(label, /^@l10n:/)
+    for (const col of Object.values(node.columns ?? {})) assert.match(col.label, /^@l10n:/)
+  }
+  for (const dictionary of [english, chinese]) {
+    assert.match(dictionary['page.dates'], /UTC/)
+    assert.match(dictionary['page.units'], /USD 100.*JPY 100/)
+    assert.match(dictionary['page.allocationHint'], /unknown|无法判断/)
+    assert.match(dictionary['page.support'], /offline|离线/)
+    assert.match(dictionary['page.support'], /rate limit|限流/)
+    assert.notEqual(dictionary['page.empty'], dictionary['page.error'])
+  }
+})

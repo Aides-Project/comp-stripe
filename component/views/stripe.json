@@ -9,6 +9,8 @@
     "properties": {
       "resource": {
         "type": "string",
+        "minLength": 6,
+        "maxLength": 133,
         "format": "resource",
         "title": "@l10n:page.account",
         "description": "@l10n:page.accountHint"
