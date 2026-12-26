@@ -1,0 +1,115 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import page from '../component/views/stripe.json' with {type: 'json'}
+import connector from '../component/connector/stripe.json' with {type: 'json'}
+import fixtures from './fixtures/contracts.json' with {type: 'json'}
+
+const walk = nodes => nodes.flatMap(node => [node, ...walk(node.children ?? [])])
+const controls = walk(page.layout)
+const field = id => controls.find(node => node.id === id)
+const operation = id => connector.operations.find(op => op.id === id)
+const output = (id, status = 'ok') => fixtures.find(x => x.operation === id &&
+  x.caller === 'view' && x.expect === 'accept' && x.output?.status === status).output
+const result = id => page.layout.find(x => x.type === 'result' && x.action === id)
+const keys = obj => Object.keys(obj).sort()
+const project = (id, response = output(id)) => {
+  const node = result(id)
+  return response[node.itemsKey].map(row => Object.fromEntries(
+    node.fields.filter(k => Object.hasOwn(row, k)).map(k => [k, row[k]])))
+}
+const params = (id, draft = {}, resource = 'acct_Test42') => {
+  const action = page.actions.find(a => a.id === id)
+  const state = {...page.state, ...draft, resource}
+  return Object.fromEntries(Object.entries(action.input).map(([key, value]) => {
+    assert.ok(value.startsWith('$state.'))
+    const field = value.slice(7)
+    assert.ok(Object.hasOwn(state, field))
+    return [key, state[field]]
+  }))
+}
+
+test('only the host supplies the sandbox and every read is explicit', () => {
+  assert.equal(page.presentationVersion, 4)
+  assert.deepEqual(page.configuration.required, ['resource'])
+  assert.equal(page.configuration.properties.resource.format, 'resource')
+  assert.equal(page.configuration.additionalProperties, false)
+  assert.equal(page.state.resource, '')
+  assert.equal(field('resource').type, 'binding')
+  assert.equal(controls.filter(x => x.id === 'resource').length, 1)
+  for (const key of ['chat', 'refresh', 'dataSources', 'navigation']) assert.ok(!(key in page))
+  assert.ok(!controls.some(x => x.source || x.reference || x.documents || x.target))
+  assert.doesNotMatch(JSON.stringify(page), /https?:|acct_|rk_test_|\$row\.|\$result\./)
+  for (const {id, operation: op, input} of page.actions) {
+    assert.equal(id, op)
+    assert.equal(operation(id).execution.action, 'read')
+    assert.deepEqual(keys(input), keys(operation(id).input.properties))
+    assert.equal(params(id, {}, 'acct_Second').resource, 'acct_Second')
+    assert.equal(controls.filter(x => x.type === 'button' && x.action === id).length, 1)
+    assert.equal(controls.filter(x => x.type === 'result' && x.action === id).length, 1)
+    const node = result(id)
+    assert.equal(node.itemsKey, 'items')
+    assert.deepEqual([...node.fields].sort(), keys(operation(id).output.properties.items.items.properties))
+    assert.deepEqual(keys(node.columns), [...node.fields].sort())
+    assert.equal(node.fields.includes('link'), id !== 'overdue')
+    assert.deepEqual(project(id), output(id).items)
+    for (const status of ['empty', 'offline', 'unavailable', 'forbidden', 'rateLimited']) {
+      assert.deepEqual(project(id, output(id, status)), [])
+    }
+  }
+})
+
+test('Widget filters select overdue invoices within the same UTC window', () => {
+  const blank = {resource:'acct_Test42', from:'', to:'', currency:''}
+  assert.deepEqual(params('overdue'), blank)
+  assert.deepEqual(params('invoices'), {...blank, state:'overdue', page:'1'})
+  const draft = {from:'2025-01-01', to:'2025-01-15', currency:'JPY', invoiceState:'partialOverdue', page:'2'}
+  const window = {resource:blank.resource, from:draft.from, to:draft.to, currency:'JPY'}
+  assert.deepEqual(params('invoices', draft), {...window, state:'partialOverdue', page:'2'})
+  assert.deepEqual(params('overdue', draft), window)
+  assert.deepEqual(project('overdue').map(x => x.currency), ['JPY', 'USD'])
+  const [overdue, automatic] = project('invoices')
+  assert.ok(overdue.partialOverdue && overdue.overdue && overdue.paid > 0)
+  assert.equal(overdue.remaining, project('overdue')[0].remaining)
+  assert.equal(automatic.overdue, false)
+  assert.equal(automatic.collection, 'charge_automatically')
+  assert.equal(automatic.due, undefined)
+})
+
+test('independent status menus use the exact provider filters and isolate pagination', () => {
+  for (const [id, menu] of [['payments','paymentState'], ['invoices','invoiceState'], ['subscriptions','subscriptionState']]) {
+    const picker = field(menu)
+    assert.equal(picker.type,'picker')
+    assert.equal(picker.required,true)
+    assert.deepEqual(picker.options, operation(id).input.properties.state.enum.filter(Boolean))
+    assert.equal(picker.optionLabels.length, picker.options.length)
+    for (const state of picker.options) {
+      const draft = {paymentState:'processing', subscriptionState:'paused', invoiceState:'automatic',
+        [menu]:state, page:'40', currency:'usd', from:'2024-02-29', to:'2024-03-01'}
+      assert.deepEqual(params(id, draft), {resource:'acct_Test42', from:draft.from, to:draft.to,
+        currency:'usd', state, page:'40'})
+    }
+  }
+  assert.equal(project('subscriptions')[0].cancelAtPeriodEnd, false)
+})
+
+test('display preserves integer units, UTC dates and signed or missing taxes', () => {
+  for (const {id} of page.actions) {
+    for (const [name, spec] of Object.entries(result(id).columns)) {
+      if (['remaining','paid','amount','received','captured','refunded','tax'].includes(name)) {
+        assert.equal(spec.format, 'decimal')
+        assert.equal(spec.scale, 0)
+        assert.equal(spec.currency, undefined)
+      }
+      if (['due','created'].includes(name)) {
+        assert.equal(spec.format, 'dateTime')
+        assert.equal(spec.timeZone, 'UTC')
+      }
+    }
+  }
+  const invoice = output('invoices')
+  const credited = fixtures.find(x => x.expect === 'accept' && x.output?.items?.[0]?.tax === Number.MIN_SAFE_INTEGER)
+  assert.equal(project('invoices', credited.output)[0].tax, Number.MIN_SAFE_INTEGER)
+  const missing = structuredClone(invoice)
+  delete missing.items[0].tax
+  assert.ok(!('tax' in project('invoices', missing)[0]))
+})

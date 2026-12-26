@@ -1,0 +1,459 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.stripe.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:page.account",
+        "description": "@l10n:page.accountHint"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "state": {
+    "resource": "",
+    "from": "",
+    "to": "",
+    "currency": "",
+    "invoiceState": "overdue",
+    "paymentState": "all",
+    "subscriptionState": "all",
+    "page": "1"
+  },
+  "actions": [
+    {
+      "id": "overdue",
+      "operation": "overdue",
+      "name": "@l10n:page.action.overdue",
+      "input": {
+        "resource": "$state.resource",
+        "from": "$state.from",
+        "to": "$state.to",
+        "currency": "$state.currency"
+      }
+    },
+    {
+      "id": "invoices",
+      "operation": "invoices",
+      "name": "@l10n:page.action.invoices",
+      "input": {
+        "resource": "$state.resource",
+        "from": "$state.from",
+        "to": "$state.to",
+        "currency": "$state.currency",
+        "state": "$state.invoiceState",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "payments",
+      "operation": "payments",
+      "name": "@l10n:page.action.payments",
+      "input": {
+        "resource": "$state.resource",
+        "from": "$state.from",
+        "to": "$state.to",
+        "currency": "$state.currency",
+        "state": "$state.paymentState",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "subscriptions",
+      "operation": "subscriptions",
+      "name": "@l10n:page.action.subscriptions",
+      "input": {
+        "resource": "$state.resource",
+        "from": "$state.from",
+        "to": "$state.to",
+        "currency": "$state.currency",
+        "state": "$state.subscriptionState",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:page.account"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.window",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.dates"
+        },
+        {
+          "type": "input",
+          "id": "from",
+          "title": "@l10n:page.field.from"
+        },
+        {
+          "type": "input",
+          "id": "to",
+          "title": "@l10n:page.field.to"
+        },
+        {
+          "type": "input",
+          "id": "currency",
+          "title": "@l10n:page.field.currency"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.units"
+        },
+        {
+          "type": "input",
+          "id": "page",
+          "title": "@l10n:page.field.page"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.paging"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.overdue",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.overdueHint"
+        },
+        {
+          "type": "button",
+          "action": "overdue",
+          "title": "@l10n:page.action.overdue"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "overdue",
+      "title": "@l10n:page.group.overdue",
+      "itemsKey": "items",
+      "fields": [
+        "currency",
+        "count",
+        "remaining",
+        "partialCount"
+      ],
+      "columns": {
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "count": {
+          "label": "@l10n:page.col.count",
+          "format": "decimal",
+          "scale": 0
+        },
+        "remaining": {
+          "label": "@l10n:page.col.remaining",
+          "format": "decimal",
+          "scale": 0
+        },
+        "partialCount": {
+          "label": "@l10n:page.col.partialCount",
+          "format": "decimal",
+          "scale": 0
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.invoices",
+      "children": [
+        {
+          "type": "picker",
+          "id": "invoiceState",
+          "title": "@l10n:page.field.invoiceState",
+          "required": true,
+          "options": [
+            "all",
+            "overdue",
+            "partialOverdue",
+            "pending",
+            "automatic"
+          ],
+          "optionLabels": [
+            "@l10n:page.option.open",
+            "@l10n:page.option.overdue",
+            "@l10n:page.option.partialOverdue",
+            "@l10n:page.option.pending",
+            "@l10n:page.option.automatic"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.invoiceHint"
+        },
+        {
+          "type": "button",
+          "action": "invoices",
+          "title": "@l10n:page.action.invoices"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "invoices",
+      "title": "@l10n:page.group.invoices",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "state",
+        "currency",
+        "amount",
+        "paid",
+        "remaining",
+        "tax",
+        "due",
+        "collection",
+        "overdue",
+        "partialOverdue",
+        "created",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.id.invoices"
+        },
+        "state": {
+          "label": "@l10n:page.col.state"
+        },
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "amount": {
+          "label": "@l10n:page.col.dueAmount",
+          "format": "decimal",
+          "scale": 0
+        },
+        "paid": {
+          "label": "@l10n:page.col.paid",
+          "format": "decimal",
+          "scale": 0
+        },
+        "remaining": {
+          "label": "@l10n:page.col.remaining",
+          "format": "decimal",
+          "scale": 0
+        },
+        "tax": {
+          "label": "@l10n:page.col.tax",
+          "format": "decimal",
+          "scale": 0
+        },
+        "due": {
+          "label": "@l10n:page.col.due",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "collection": {
+          "label": "@l10n:page.col.collection"
+        },
+        "overdue": {
+          "label": "@l10n:page.col.overdue"
+        },
+        "partialOverdue": {
+          "label": "@l10n:page.col.partialOverdue"
+        },
+        "created": {
+          "label": "@l10n:page.col.created",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.payments",
+      "children": [
+        {
+          "type": "picker",
+          "id": "paymentState",
+          "title": "@l10n:page.field.paymentState",
+          "required": true,
+          "options": [
+            "all",
+            "requires_payment_method",
+            "requires_confirmation",
+            "requires_action",
+            "processing",
+            "requires_capture",
+            "canceled",
+            "succeeded"
+          ],
+          "optionLabels": [
+            "@l10n:page.option.all",
+            "@l10n:page.option.requires_payment_method",
+            "@l10n:page.option.requires_confirmation",
+            "@l10n:page.option.requires_action",
+            "@l10n:page.option.processing",
+            "@l10n:page.option.requires_capture",
+            "@l10n:page.option.canceled",
+            "@l10n:page.option.succeeded"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.paymentHint"
+        },
+        {
+          "type": "button",
+          "action": "payments",
+          "title": "@l10n:page.action.payments"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "payments",
+      "title": "@l10n:page.group.payments",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "state",
+        "currency",
+        "amount",
+        "received",
+        "created",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.id.payments"
+        },
+        "state": {
+          "label": "@l10n:page.col.state"
+        },
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "amount": {
+          "label": "@l10n:page.col.amount",
+          "format": "decimal",
+          "scale": 0
+        },
+        "received": {
+          "label": "@l10n:page.col.received",
+          "format": "decimal",
+          "scale": 0
+        },
+        "created": {
+          "label": "@l10n:page.col.created",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.subscriptions",
+      "children": [
+        {
+          "type": "picker",
+          "id": "subscriptionState",
+          "title": "@l10n:page.field.subscriptionState",
+          "required": true,
+          "options": [
+            "all",
+            "incomplete",
+            "incomplete_expired",
+            "trialing",
+            "active",
+            "past_due",
+            "canceled",
+            "unpaid",
+            "paused"
+          ],
+          "optionLabels": [
+            "@l10n:page.option.all",
+            "@l10n:page.option.incomplete",
+            "@l10n:page.option.incomplete_expired",
+            "@l10n:page.option.trialing",
+            "@l10n:page.option.active",
+            "@l10n:page.option.past_due",
+            "@l10n:page.option.canceled",
+            "@l10n:page.option.unpaid",
+            "@l10n:page.option.paused"
+          ]
+        },
+        {
+          "type": "button",
+          "action": "subscriptions",
+          "title": "@l10n:page.action.subscriptions"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "subscriptions",
+      "title": "@l10n:page.group.subscriptions",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "state",
+        "currency",
+        "collection",
+        "cancelAtPeriodEnd",
+        "created",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.id.subscriptions"
+        },
+        "state": {
+          "label": "@l10n:page.col.state"
+        },
+        "currency": {
+          "label": "@l10n:page.col.currency"
+        },
+        "collection": {
+          "label": "@l10n:page.col.collection"
+        },
+        "cancelAtPeriodEnd": {
+          "label": "@l10n:page.col.cancelAtPeriodEnd"
+        },
+        "created": {
+          "label": "@l10n:page.col.created",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.group.support",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.support"
+        }
+      ]
+    }
+  ]
+}
