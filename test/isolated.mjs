@@ -136,9 +136,55 @@ try {
   const [connector] = (await catalog()).bindings
   assert.equal(connector.connection, connected.connection)
   assert.deepEqual([...connector.operations].sort(), ops)
+  assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
+  const locales = Object.fromEntries(installed.languages.map(lang => [lang, read('locales/' + lang + '.json')]))
+  for (const [lang, copy] of Object.entries(locales)) {
+    for (const kind of ['connector', 'view', 'skill', 'widget']) {
+      const key = kind + '.' + manifest[kind + 's'][0].id + '.name'
+      assert.equal(installed.locales[lang][key], copy[key])
+    }
+    assert.equal(installed.locales[lang]['connector.stripe.resourceHint'], copy['connector.stripe.resourceHint'])
+  }
+  const pages = []
+  for (const kind of ['view', 'widget']) {
+    const surface = manifest[kind + 's'][0]
+    const grant = { ...base, kind, entry: surface.id, connector: connector.id }
+    await change('bind', { binding: grant }, true)
+    await change('bind', { binding: { ...grant, configuration: { resource: subject } } })
+    const row = (await catalog()).bindings.find(b => b.kind === kind)
+    assert.equal(row.connector, connector.id)
+    assert.equal(row.configuration.resource, subject)
+    const scope = { area, binding: row.id, version: row.version, presentationVersion: 4 }
+    for (const principal of [peer, host]) {
+      token = principal.token
+      const { page } = await api('page', scope)
+      assert.deepEqual(page, read(surface.entry))
+      const [active] = (await catalog()).installations
+      const refs = [...JSON.stringify(page).matchAll(/@l10n:([a-zA-Z0-9_.-]+)/g)]
+      for (const [lang, copy] of Object.entries(locales)) {
+        for (const [,key] of refs) assert.equal(active.locales[lang][key], copy[key], lang + ' ' + key)
+      }
+    }
+    pages.push({ ...scope, operation: 'overdue', input: { resource: subject }, source: 'overdue',
+      readOnly: kind === 'widget', timeZone: 'UTC', locale: 'zh-Hans' })
+  }
+  console.log('Both clients loaded the verified View, Widget and localized labels. Missing resources refused.')
   console.log('Both paired clients saw five read scopes. Seven invalid registrations and five invalid bindings denied.')
   await change('disconnect', { workspaceID, connection: connected.connection })
+  for (const principal of [peer, host]) {
+    token = principal.token
+    for (const request of pages) {
+      await api('invoke', { ...request, requestID: randomUUID().toUpperCase() }, true)
+    }
+  }
+  for (const page of pages) {
+    await change('remove', { binding: page.binding })
+    assert.equal(await api('page', { area, binding: page.binding, version: page.version, presentationVersion: 4 }, true), 403)
+  }
   await change('remove', { binding: connector.id })
+  await change('bind', { binding: { ...base, kind: 'skill', entry } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  console.log('Revoked reads denied on both clients, removed pages inaccessible, Skill independent of Stripe access.')
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
