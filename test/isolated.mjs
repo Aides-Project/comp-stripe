@@ -1,0 +1,156 @@
+// Explicit integration test for an unsigned local ZIP and a disposable debug workspace.
+// No live connection credentials, browser flow, models, platform requests or existing user profile.
+import assert from 'node:assert/strict'
+import { spawn, execFileSync } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
+import { once } from 'node:events'
+import { mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs'
+import { createServer } from 'node:net'
+import { tmpdir } from 'node:os'
+import { isAbsolute, join } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import { pathToFileURL } from 'node:url'
+
+const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
+const zip = process.argv[2]
+assert(zip && isAbsolute(cli) && isAbsolute(server))
+const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
+assert.equal(run('verify', zip, zip + '.sha256').ok, true)
+const { manifest, hostRequirements } = run('inspect', zip)
+assert.equal(manifest.id, 'stripe')
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+
+const listener = createServer().listen(0, '127.0.0.1')
+await once(listener, 'listening')
+const port = listener.address().port
+listener.close()
+await once(listener, 'close')
+const home = realpathSync(mkdtempSync(join(tmpdir(), 'stripe-check-')))
+const data = join(home, 'workspace')
+const env = {
+  PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: home, TMPDIR: home,
+  AIDES_DATA_DIR: data, AIDES_TEST_COMPONENT_ROOT: data, AIDES_MODEL_CACHE_DIR: join(home, 'models'),
+  AIDES_HOST: '127.0.0.1', AIDES_PORT: String(port)
+}
+const child = spawn(server, ['serve'], { cwd: home, env, stdio: 'ignore' })
+const stopped = once(child, 'exit').catch(() => {})
+const interrupt = () => child.kill('SIGTERM')
+process.once('SIGINT', interrupt)
+process.once('SIGTERM', interrupt)
+let token
+async function call(route, body, denied = false) {
+  const reply = await fetch('http://127.0.0.1:' + port + '/api/v1/' + route, {
+    method: body ? 'POST' : 'GET', redirect: 'error', signal: AbortSignal.timeout(15000),
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  })
+  const context = [route, body?.action, reply.status].join(' ')
+  if (denied) {
+    assert.ok([400, 403, 409, 422].includes(reply.status), context)
+    return reply.status
+  }
+  assert.ok(reply.ok, context)
+  return reply.json()
+}
+
+try {
+  for (let i = 0; ; i++) {
+    assert(i < 100 && child.pid && child.exitCode === null && child.signalCode === null)
+    if (await call('health').then(v => v.status === 'ok', () => false)) break
+    await delay(100)
+  }
+  const helper = (...args) => execFileSync(server, args, { env, cwd:home, encoding:'utf8' }).trim()
+  const host = await call('pair', { name:'Local test', code:helper('invite') })
+  const peer = await call('pair', { name:'Paired test', code:helper('invite') })
+  assert(host.token && peer.token && host.deviceID !== peer.deviceID)
+  token = host.token
+  const area = randomUUID().toUpperCase()
+  await call('areas', { name: 'Synthetic reconciliation', icon: 'book', id: area })
+  const api = (action, fields, denied) =>
+    call('components/manage', manageRequest(action, fields, hostRequirements), denied)
+  const catalog = () => api('catalog', { area, localeCapability: 3 })
+  const change = async (action, fields, denied) => api(action, { revision: (await catalog()).revision, ...fields }, denied)
+  const { workspaceID } = await catalog()
+  const registration = await call('device-files', { action:'register', workspace:workspaceID,
+    localProof: helper('desktop-proof', workspaceID, host.deviceID),
+    profile: { id:host.deviceID, alias:'Local test', enabled:true, version:1, lastSeen:new Date().toISOString() } })
+  assert.equal(registration.board.host, host.deviceID)
+  const initial = await catalog()
+  assert.equal(initial.installations.length, 0)
+  const install = manageRequest('install', { revision: initial.revision, zip: readFileSync(zip).toString('base64') }, hostRequirements)
+  const legacy = structuredClone(install)
+  delete legacy.hostCapabilities.serviceGroups
+  const incompatible = await call('components/manage', legacy, true)
+  assert.equal((await catalog()).installations.length, 0)
+  const { installation, generation } = await call('components/manage', install)
+  checkInstallation(await catalog(), hostRequirements, installation, generation)
+  const membership = { area, installation, generation, workspaceID }
+  await change('join', membership)
+  const [installed] = (await catalog()).installations
+  const entry = manifest.id
+  const read = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  const source = read(manifest.connectors[0].entry)
+  const ops = source.operations.map(op => op.id).sort()
+  const purposes = installed.connectors[entry].purposeUses
+  assert.deepEqual(Object.keys(purposes).sort(), ops)
+  for (const allowed of Object.values(purposes)) assert.deepEqual(allowed, ['display'])
+  const scopes = ['allocations.read', 'charges.read', 'invoices.read', 'payments.read', 'subscriptions.read']
+  for (const principal of [peer, host]) {
+    token = principal.token
+    const auth = await api('oauthProfiles', { workspaceID, installation, entry })
+    assert.deepEqual(auth.manualScopes, scopes)
+  }
+
+  const subject = 'acct_Test42'
+  const synth = () => 'rk_test_' + randomUUID()
+  const account = { workspaceID, installation, entry, name: 'Synthetic sandbox', declaration: entry,
+    method: 'token', subject, origin: source.connections[0].origin, scopes: ['invoices.read'] }
+  for (const prefix of ['sk_test_', 'rk_live_', 'pk_test_']) {
+    assert.equal(await change('connect', { ...account, secret: prefix + randomUUID() }, true), 400)
+  }
+  for (const fields of [{ scopes: ['payments.write'] }, { scopes: ['allocations.read'] },
+    { subject: 'unbound' }, { origin: 'https://example.invalid' }]) {
+    await change('connect', { ...account, secret: synth(), ...fields }, true)
+  }
+  const { connection } = await change('connect', { ...account, secret: synth() })
+  assert(connection)
+  const base = { area, installation, enabled: true }
+  const invoice = { ...base, entry, kind: 'connector', resources: [subject], connection,
+    operations: ['invoices', 'overdue'], dataPurposes: ['display'] }
+  for (const bad of [{ operations: ['allocations'] }, { operations: ['refund'] }, { operations: ['payments'] },
+    { resources: [] }, { connection: randomUUID().toUpperCase() }]) {
+    await change('bind', { binding: { ...invoice, ...bad } }, true)
+  }
+  assert.equal((await catalog()).bindings.length, 0)
+  await change('bind', { binding: invoice })
+  const [bound] = (await catalog()).bindings
+  assert.equal(bound.connection, connection)
+  assert.deepEqual([...bound.operations].sort(), invoice.operations)
+  await change('remove', { binding: bound.id })
+  await change('disconnect', { workspaceID, connection })
+
+  // No invocation while a synthetic account is connected. Tests never contact Stripe.
+  const connected = await change('connect', { ...account, secret: synth(), scopes })
+  await change('bind', { binding: { ...invoice, operations: ops, connection: connected.connection } })
+  const [connector] = (await catalog()).bindings
+  assert.equal(connector.connection, connected.connection)
+  assert.deepEqual([...connector.operations].sort(), ops)
+  console.log('Both paired clients saw five read scopes. Seven invalid registrations and five invalid bindings denied.')
+  await change('disconnect', { workspaceID, connection: connected.connection })
+  await change('remove', { binding: connector.id })
+  await change('leave', membership)
+  await change('uninstall', { installation })
+  const final = await catalog()
+  assert.equal(final.installations.length, 0)
+  assert.equal(final.bindings.length, 0)
+  console.log({ id: manifest.id, incompatible, uninstalled: true })
+} finally {
+  if (child.exitCode === null && child.signalCode === null && child.pid) {
+    child.kill('SIGTERM')
+    const timer = setTimeout(() => child.kill('SIGKILL'), 5000)
+    await stopped
+    clearTimeout(timer)
+  }
+  rmSync(home, { recursive: true, force: true })
+}
