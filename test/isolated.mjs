@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -185,10 +186,23 @@ try {
     const grant = { ...base, kind, entry: surface.id, connector: connector.id }
     await change('bind', { binding: grant }, true)
     await change('bind', { binding: { ...grant, configuration: { resource: subject } } })
-    const row = (await catalog()).bindings.find(b => b.kind === kind)
+    const snapshot = await catalog()
+    const row = snapshot.bindings.find(b => b.kind === kind)
     assert.equal(row.connector, connector.id)
     assert.equal(row.configuration.resource, subject)
     const scope = { area, binding: row.id, version: row.version, presentationVersion: 4 }
+    if (kind === 'widget') {
+      const placement = planWidgetPlacement(snapshot, row, randomUUID().toUpperCase())
+      if (placement) {
+        for (const principal of [peer, host]) {
+          token = principal.token
+          assert.equal(await api('page', scope, true), 403)
+        }
+        const receipt = await api('widgetLayout', placement)
+        checkWidgetPlacement(await catalog(), placement, receipt)
+        console.log('Both clients were denied the hidden Widget before verified dashboard placement.')
+      }
+    }
     for (const principal of [peer, host]) {
       token = principal.token
       const { page } = await api('page', scope)
