@@ -33,7 +33,7 @@
 
 ## 使用条件 {#requirements}
 
-主机和客户端均需 Aides 0.8.3 或更高版本，支持原生展示 4、service v1、ecosystemServices v2、serviceGroups v1 和受审 Stripe 适配器。如有端点不兼容，请先升级。公开发布须另行审批。运行包不含现成账户、密钥或样例数据。
+主机和客户端均需 Aides 0.8.6 或更高版本，支持原生展示 4、service v1、ecosystemServices v2、serviceGroups v1 和受审 Stripe 适配器。如有端点不兼容，请先升级。公开发布须另行审批。运行包不含现成账户、密钥或样例数据。
 
 工作区主机需要联网访问 Stripe 并能核验沙箱自身账户。组件无需购买或升级付费方案。沙箱访问资格及服务商可能收取的费用由商户核实。禁止使用生产账户或全权限密钥。
 

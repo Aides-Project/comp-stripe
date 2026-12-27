@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type: 'json'}
-import connector from '../component/connector/stripe.json' with {type: 'json'}
+import connector from '../component/connectors/stripe.json' with {type: 'json'}
 import cases from './fixtures/contracts.json' with {type: 'json'}
 
 const keys = obj => Object.keys(obj).sort()
@@ -15,8 +15,8 @@ const fixture = (operation, status = 'ok', caller = 'view') =>
 
 test('one official host route, selected account and no storage', () => {
   assert.equal(manifest.id, 'stripe')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors.map(c => [c.id, c.entry]), [['stripe', 'connector/stripe.json']])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors.map(c => [c.id, c.entry]), [['stripe', 'connectors/stripe.json']])
   assert.deepEqual(keys(connector), ['connections', 'operations', 'resources'])
   assert.deepEqual(connector.connections, [{id: 'stripe', origin: 'https://api.stripe.com'}])
   assert.deepEqual(connector.resources, [{id: 'account', type: 'resource'}])

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import page from '../component/views/stripe.json' with {type: 'json'}
-import connector from '../component/connector/stripe.json' with {type: 'json'}
+import connector from '../component/connectors/stripe.json' with {type: 'json'}
 import fixtures from './fixtures/contracts.json' with {type: 'json'}
 
 const walk = nodes => nodes.flatMap(node => [node, ...walk(node.children ?? [])])

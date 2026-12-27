@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/overdue.json' with { type: 'json' }
-import stripe from '../component/connector/stripe.json' with { type: 'json' }
+import stripe from '../component/connectors/stripe.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const [source] = widget.dataSources

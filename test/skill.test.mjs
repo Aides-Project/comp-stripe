@@ -3,7 +3,7 @@ import {readFileSync, readdirSync} from 'node:fs'
 import {test} from 'node:test'
 import {isDeepStrictEqual} from 'node:util'
 import manifest from '../component/component.json' with {type: 'json'}
-import connector from '../component/connector/stripe.json' with {type: 'json'}
+import connector from '../component/connectors/stripe.json' with {type: 'json'}
 import cases from './fixtures/contracts.json' with {type: 'json'}
 
 const path = file => new URL('../component/' + file, import.meta.url)

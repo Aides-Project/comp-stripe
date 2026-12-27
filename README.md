@@ -33,7 +33,7 @@ For example, two JPY payments of 600 and 400 match a paid amount of 1,000 on a J
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4, service v1, ecosystemServices v2, serviceGroups v1 and the reviewed Stripe adapter on both endpoints. Upgrade an incompatible client or host first. Public release requires separate approval. This checkout contains no account, API key or test data in the runtime package.
+Use Aides 0.8.6 or later with presentation 4, service v1, ecosystemServices v2, serviceGroups v1 and the reviewed Stripe adapter on both endpoints. Upgrade an incompatible client or host first. Public release requires separate approval. This checkout contains no account, API key or test data in the runtime package.
 
 The workspace host needs internet access to Stripe and permission to read its own sandbox account. The component requires no purchase or paid upgrade. The merchant controls sandbox access and any applicable provider charges. Never use a production account or a full-access key.
 
