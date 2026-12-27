@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- Preview overdue invoice counts and balances by currency in three widget sizes without contacting Stripe.
+- Upgrade both host and client to Aides 0.8.6 or later. This change adds no permissions.
+
 ## 1.0.0
 
 ### Added

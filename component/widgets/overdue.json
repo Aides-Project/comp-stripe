@@ -3,6 +3,40 @@
   "title": "@l10n:widget.overdue.name",
   "accessibility": "@l10n:tile.access",
   "target": "stripe",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.overdue.sample.period.title",
+          "value": "@l10n:widget.overdue.sample.period.value",
+          "detail": "@l10n:widget.overdue.sample.period.detail"
+        },
+        {
+          "title": "@l10n:widget.overdue.sample.jpy.title",
+          "value": "@l10n:widget.overdue.sample.jpy.value",
+          "detail": "@l10n:widget.overdue.sample.jpy.detail"
+        },
+        {
+          "title": "@l10n:widget.overdue.sample.usd.title",
+          "value": "@l10n:widget.overdue.sample.usd.value",
+          "detail": "@l10n:widget.overdue.sample.usd.detail"
+        }
+      ]
+    }
+  },
   "emptyState": "@l10n:tile.empty",
   "errorState": "@l10n:tile.error",
   "configuration": {

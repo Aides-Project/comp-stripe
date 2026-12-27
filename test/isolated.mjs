@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'stripe')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -90,6 +90,26 @@ try {
   const [installed] = (await catalog()).installations
   const entry = manifest.id
   const read = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  // Gallery data is available without an account or any page grants.
+  const { size, widgetPresentation } = read(manifest.widgets[0].entry)
+  assert.deepEqual(installed.widgetTemplates, { overdue: { size, widgetPresentation } })
+  for (const lang of ['en', 'zh-Hans']) {
+    const messages = read('locales/' + lang + '.json')
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of Object.values(row)) {
+        const key = ref.slice('@l10n:'.length)
+        assert.equal(installed.locales[lang][key], messages[key])
+      }
+    }
+  }
+  const olderCatalog = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete olderCatalog.hostCapabilities.widgetPresentation
+  const [older] = (await call('components/manage', olderCatalog)).installations
+  assert.equal(older.widgetTemplates, undefined)
+  assert.deepEqual(older.hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+  for (const dictionary of Object.values(older.locales)) {
+    assert.ok(!Object.keys(dictionary).some(key => key.startsWith('widget.overdue.sample.')))
+  }
   const source = read(manifest.connectors[0].entry)
   const ops = source.operations.map(op => op.id).sort()
   const purposes = installed.connectors[entry].purposeUses
@@ -172,7 +192,9 @@ try {
     for (const principal of [peer, host]) {
       token = principal.token
       const { page } = await api('page', scope)
-      assert.deepEqual(page, read(surface.entry))
+      const expected = read(surface.entry)
+      if (kind === 'widget') delete expected.widgetPresentation
+      assert.deepEqual(page, expected)
       const live = await catalog()
       const [active] = live.installations
       const linked = live.connections.find(c => c.id === connected.connection)

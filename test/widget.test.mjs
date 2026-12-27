@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/overdue.json' with { type: 'json' }
 import stripe from '../component/connectors/stripe.json' with { type: 'json' }
+import english from '../component/locales/en.json' with { type: 'json' }
+import chinese from '../component/locales/zh-Hans.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const [source] = widget.dataSources
@@ -13,7 +15,7 @@ test('Stripe card has one bound, read-only summary and no actions, chat or timer
   assert.equal(widget.target, 'stripe')
   assert.deepEqual(Object.keys(widget).sort(), [
     'accessibility', 'configuration', 'dataSources', 'emptyState', 'errorState',
-    'layout', 'presentationVersion', 'target', 'title'
+    'layout', 'presentationVersion', 'size', 'target', 'title', 'widgetPresentation'
   ])
   assert.deepEqual(widget.dataSources, [{
     id: 'overdue', operation: 'overdue', name: '@l10n:tile.check',
@@ -26,6 +28,29 @@ test('Stripe card has one bound, read-only summary and no actions, chat or timer
   assert.deepEqual(summary.execution, {
     adapter: 'host', version: 1, capability: 'service', action: 'read', profile: { id: 'stripe' }
   })
+})
+
+test('Static previews keep the sandbox count first and separate minor-unit balances by currency', () => {
+  assert.equal(widget.size, 'medium')
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  const { from, to, items } = allowed.find(row => row.output.status === 'ok').output
+  const total = items.reduce((sum, item) => sum + item.count, 0)
+  for (const copy of [english, chinese]) {
+    const zh = copy === chinese
+    const expected = [[zh ? '沙箱近 30 天（UTC）' : 'Sandbox 30d UTC',
+      zh ? '逾期 ' + total + ' 笔' : total + ' overdue', from + ' – ' + to + ' UTC']]
+    for (const { currency, remaining, count } of items) {
+      expected.push([currency + (zh ? ' 最小货币单位' : ' minor units'), String(remaining),
+        zh ? '逾期 ' + count + ' 笔' : 'Overdue ' + count])
+    }
+    const localized = sample.rows.map(row => [row.title, row.value, row.detail].map(ref => {
+      assert.match(ref, /^@l10n:widget[.]overdue[.]sample[.]/)
+      return copy[ref.slice('@l10n:'.length)]
+    }))
+    assert.deepEqual(localized, expected)
+  }
 })
 
 test('Only the selected sandbox resource reaches the request, with no saved filter or account default', () => {

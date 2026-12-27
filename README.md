@@ -21,7 +21,9 @@ Reconcile sandbox payments and open invoices, review subscriptions and check ove
 4. Open **Stripe sandbox reconciliation**. Set **Created from**, **Created through** and **Currency**. Choose **Show overdue balances** for totals. Leave dates blank for the last 30 UTC days including today, or specify up to 366 days ending today or earlier. Both dates are inclusive and filter **creation time**. A narrow period can omit invoices created earlier that fell due recently. Use three-letter currency codes or leave currency blank to include all.
 5. For details, enter a PaymentIntent ID (`pi_`) under **Charge attempts and refunds** or an open invoice ID (`in_`) under **Invoice payments**. You can also fill the ID from a current result when both reads are authorized. Run the detail check separately. It covers that object across dates. Follow the next page number when available. Return to page 1 after changing the list, filters or ID.
 
-Add **Stripe overdue invoices** in Area Settings with the same sandbox account and connection as the Stripe view. Allow the overdue summary with invoice read access. Select **Check overdue invoices** to see the check time and the counts and unpaid balances for each currency. Balances use integer minor units. The widget includes only invoices created in the last 30 UTC days including today. An older invoice that fell due yesterday is outside this window.
+On the Dashboard, open **Edit widgets** and choose **Stripe overdue invoices**. The small preview shows the overdue count. The medium and large previews also show balances by currency. Medium is the default. All previews use fictional figures and work offline.
+
+In Area Settings, use the same sandbox account and connection as the Stripe view. Allow the overdue summary with invoice read access. Select **Check overdue invoices** to see the check time and the counts and unpaid balances for each currency. Balances use integer minor units. The widget includes only invoices created in the last 30 UTC days including today. An older invoice that fell due yesterday is outside this window.
 
 Select the heading after a check to review the same period in Stripe. To inspect invoices, allow the invoice list separately, verify the account, dates and overdue filter, then run the query. For a partial result, narrow the creation period. A partial scan with no matches cannot establish that nothing is overdue. The widget never refreshes automatically or displays invoice IDs.
 
@@ -33,7 +35,7 @@ For example, two JPY payments of 600 and 400 match a paid amount of 1,000 on a J
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation 4, service v1, ecosystemServices v2, serviceGroups v1 and the reviewed Stripe adapter on both endpoints. Upgrade an incompatible client or host first. Public release requires separate approval. This checkout contains no account, API key or test data in the runtime package.
+Use Aides 0.8.6 or later with presentation 4, service v1, ecosystemServices v2, serviceGroups v1, widgetPresentation v1 and the reviewed Stripe adapter on both endpoints. Upgrade an incompatible client or host first. Public release requires separate approval. The package contains no account or API key.
 
 The workspace host needs internet access to Stripe and permission to read its own sandbox account. The component requires no purchase or paid upgrade. The merchant controls sandbox access and any applicable provider charges. Never use a production account or a full-access key.
 
